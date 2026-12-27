@@ -1,0 +1,67 @@
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; }
+body { background: radial-gradient(circle at 50% 0, #1b2a63, #0a1030 65%); color: #fff;
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; }
+main { height: 100vh; padding: 2vh 1.6vw; }
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; border-radius: 1.4vh; background: #2b3b7d; padding: 1.3vh 1.3vw; font-size: 1.4vw; font-weight: 800; white-space: nowrap; }
+button:hover { filter: brightness(1.15); }
+button:focus-visible, select:focus-visible { outline: .4vh solid #fff; outline-offset: .3vh; }
+button.go { background: #ffd92e; color: #1a1a1a; font-size: 2vw; padding: 1.3vh 2.4vw; }
+.buttons { display: flex; gap: .8vw; align-items: center; }
+
+/* 대기실 */
+#lobby { display: grid; grid-template: auto minmax(0, 1fr) auto / 27vw minmax(0, 1fr); gap: 1.8vh 1.6vw; }
+#tabs { grid-column: 1 / -1; display: flex; align-items: center; gap: .8vw; overflow: hidden; }
+#tabs button { font-size: 1.9vw; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; }
+#tabs button[aria-pressed=true] { background: #fff; color: #0c1437; }
+#tabs .howto { font-size: 1.5vw; color: #c4d0ff; margin-left: .6vw; }
+#join { background: #ffffff12; border-radius: 2vh; padding: 1.6vh 1vw; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2vh; text-align: center; min-height: 0; }
+.join-title { font-size: 1.6vw; font-weight: 800; }
+#qr { width: min(22vw, 44vh); aspect-ratio: 1; border-radius: 1.4vh; background: #fff; }
+#url { font-size: 1.5vw; font-weight: 800; color: #ffe46b; word-break: break-all; }
+#addr-box { font-size: 1vw; color: #c4d0ff; }
+#addr { background: #22306b; border: 1px solid #ffffff50; border-radius: .8vh; padding: .5vh .5vw; max-width: 16vw; }
+.wifi { font-size: 1.1vw; color: #c4d0ff; }
+#teams { display: grid; gap: 1.2vh 1vw; min-height: 0; }
+.team { background: color-mix(in srgb, var(--c) 18%, #101a44); border: .35vh solid var(--c); border-radius: 1.8vh; overflow: hidden; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.team-head { background: var(--c); color: var(--ink); padding: .8vh 1vw; display: flex; justify-content: space-between; align-items: baseline; font-weight: 900; font-size: 1.8vw; white-space: nowrap; gap: .5vw; }
+.team-head small { font-size: 1.1vw; }
+.names { flex: 1; min-height: 0; overflow: hidden; padding: 1vh .8vw; display: flex; flex-wrap: wrap; align-content: flex-start; gap: .35em; font-size: 1.7vw; }
+.names span { background: #ffffff24; border-radius: .5em; padding: .1em .45em; font-weight: 700; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.names .off { opacity: .4; }
+.names .none { background: none; color: #c4d0ff; font-weight: 500; }
+footer { grid-column: 1 / -1; display: flex; align-items: center; gap: 1.6vw; }
+footer .buttons { margin-left: auto; }
+.opts { display: flex; align-items: center; gap: .6vw; font-size: 1.3vw; font-weight: 700; white-space: nowrap; }
+.seg { display: flex; background: #1a2659; border-radius: 1.2vh; padding: .4vh; }
+.seg button { background: none; font-size: 1.3vw; padding: .8vh .75vw; border-radius: 1vh; }
+.seg button[aria-pressed=true] { background: #fff; color: #0c1437; }
+
+/* 게임 */
+#game { display: flex; flex-direction: column; gap: 1.6vh; position: relative; }
+#game header { display: flex; justify-content: space-between; align-items: center; font-weight: 900; }
+#game-name { font-size: 2.8vw; }
+#clock { font-size: 4vw; line-height: 1; font-variant-numeric: tabular-nums; background: #ffffff1c; border-radius: 1.6vh; padding: .8vh 1.6vw; }
+#clock.hurry { background: #ff3b3b; }
+#stage { flex: 1; min-height: 0; position: relative; }
+#count { position: absolute; inset: 0; display: grid; place-items: center; background: #0a1030a8; font-size: 50vh; font-weight: 900; color: #ffd92e; text-shadow: 0 0 6vh #000; }
+
+/* 결과 */
+#result { display: grid; grid-template: auto minmax(0, 1fr) auto / 1.35fr 1fr; gap: 2vh 1.6vw; }
+#winner { grid-column: 1 / -1; text-align: center; font-size: 5vw; line-height: 1.25; font-weight: 900; border-radius: 2vh; background: var(--c, #2b3b7d); color: var(--ink, #fff); padding: 1.4vh; }
+#ranks, #sums { background: #ffffff12; border-radius: 2vh; padding: 1.4vh 1.2vw; display: flex; flex-direction: column; gap: .8vh; min-height: 0; }
+#result h2 { font-size: 1.8vw; }
+.row { flex: 1 1 0; min-height: 0; max-height: 11vh; display: flex; align-items: center; gap: 1vw; border-radius: 1.2vh; padding: 0 1.2vw; font-weight: 800; font-size: min(2.1vw, 4.4vh); white-space: nowrap;
+  background: color-mix(in srgb, var(--c) 28%, #101a44); border-left: 1.2vw solid var(--c); }
+.row .rank { width: 6.6vw; }
+.row .label { margin-left: auto; font-weight: 600; font-size: .8em; }
+.row .pts { width: 7vw; text-align: right; color: #ffe46b; }
+#sums .pts { margin-left: auto; }
+#mvp { font-size: 2.3vw; font-weight: 800; align-self: center; white-space: nowrap; }
+#result .buttons { justify-content: flex-end; }
+#result .buttons button { font-size: 2vw; }
+
+#notice, #offline { position: fixed; left: 50%; bottom: 14vh; transform: translateX(-50%); background: #fff; color: #111; font-size: 1.9vw; font-weight: 800; padding: 1.8vh 2vw; border-radius: 1.6vh; box-shadow: 0 1vh 4vh #000a; z-index: 9; white-space: nowrap; }
+#offline { background: #ff3b3b; color: #fff; bottom: auto; top: 2vh; }

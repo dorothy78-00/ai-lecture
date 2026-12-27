@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a1030">
+<title>팀 대항 게임</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/play.css">
+</head>
+<body>
+<main id="form" hidden>
+  <h1>팀 대항 게임</h1>
+  <label for="name">이름 (10자까지)</label>
+  <input id="name" maxlength="10" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="이름을 입력하세요">
+  <div class="cap">우리 팀 고르기</div>
+  <div id="teams"></div>
+  <div id="error" role="alert"></div>
+  <button id="join">입장하기</button>
+</main>
+<main id="wait" hidden>
+  <div id="wait-team"></div>
+  <div id="wait-name"></div>
+  <div id="wait-text">큰 화면을 보며 기다려 주세요</div>
+  <button id="leave">이름·팀 바꾸기</button>
+</main>
+<main id="game" hidden>
+  <header><span id="game-team"></span><span id="clock"></span></header>
+  <div id="stage"></div>
+  <div id="count" hidden></div>
+</main>
+<main id="result" hidden>
+  <div id="res-team"></div>
+  <div id="res-rank"></div>
+  <div id="res-info"></div>
+  <div id="res-mvp"></div>
+  <div class="soft">다음 게임을 기다려 주세요</div>
+</main>
+<div id="offline" hidden>다시 연결하는 중…</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/common.js"></script>
+<script src="/play.js"></script>
+</body>
+</html>

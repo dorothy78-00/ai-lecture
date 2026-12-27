@@ -1,0 +1,39 @@
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { position: fixed; inset: 0; background: #0a1030; color: #fff; touch-action: manipulation;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-text-size-adjust: 100%;
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; }
+main { position: absolute; inset: 0; padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+button { font: inherit; color: inherit; border: 0; border-radius: 16px; font-weight: 800; touch-action: manipulation; }
+
+#form { gap: 10px; overflow-y: auto; }
+#form h1 { font-size: 26px; text-align: center; margin-bottom: 4px; }
+#form label, .cap { font-size: 17px; font-weight: 700; color: #c4d0ff; }
+#name { font: inherit; font-size: 22px; font-weight: 700; padding: 14px 16px; border-radius: 14px; border: 2px solid #5468b8; background: #18245a; color: #fff; width: 100%; -webkit-user-select: text; user-select: text; }
+#name::placeholder { color: #93a2dc; }
+#teams { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#teams button { background: var(--c); color: var(--ink); padding: 14px 6px; font-size: 20px; border: 4px solid transparent; }
+#teams button small { display: block; font-size: 13px; font-weight: 600; }
+#teams.picked button { opacity: .45; }
+#teams.picked button[aria-pressed=true] { opacity: 1; border-color: #fff; box-shadow: 0 0 0 3px #0a1030, 0 0 0 6px var(--c); }
+#error { color: #ffb3b3; min-height: 22px; font-size: 16px; font-weight: 700; text-align: center; }
+#join { background: #ffd92e; color: #1a1a1a; font-size: 24px; padding: 16px; flex: none; }
+
+#wait, #result { background: var(--c); color: var(--ink); align-items: center; justify-content: center; text-align: center; gap: 16px; }
+#wait-team { font-size: 17vmin; font-weight: 900; }
+#wait-name { font-size: 8vmin; font-weight: 800; }
+#wait-text, .soft { font-size: 18px; font-weight: 600; }
+#leave { background: #0003; color: inherit; font-size: 16px; padding: 12px 18px; margin-top: 20px; }
+
+#game { padding: 0; }
+#game header { display: flex; justify-content: space-between; align-items: center; padding: max(10px, env(safe-area-inset-top)) 18px 10px; font-size: 20px; font-weight: 800; }
+#clock { font-variant-numeric: tabular-nums; font-size: 24px; }
+#stage { position: relative; flex: 1; touch-action: none; }
+#count { position: absolute; inset: 0; display: grid; place-items: center; background: #0a1030b8; font-size: 60vmin; font-weight: 900; color: #ffd92e; touch-action: none; }
+
+#res-team { font-size: 9vmin; font-weight: 800; }
+#res-rank { font-size: 24vmin; font-weight: 900; line-height: 1.1; }
+#res-rank.long { font-size: 11vmin; }
+#res-info, #res-mvp { font-size: 20px; font-weight: 700; }
+#offline { position: fixed; inset: auto 0 0; background: #ff3b3b; text-align: center; font-weight: 800; padding: 14px; z-index: 9; }

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>팀 대항 게임 · 큰 화면</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏁</text></svg>">
+<link rel="stylesheet" href="/host.css">
+</head>
+<body>
+<main id="lobby" hidden>
+  <nav id="tabs"></nav>
+  <section id="join">
+    <div class="join-title">폰으로 QR을 찍어 입장하세요</div>
+    <img id="qr" alt="입장 QR 코드">
+    <div id="url"></div>
+    <label id="addr-box">주소 고르기 <select id="addr"></select></label>
+    <div class="wifi">PC와 같은 와이파이를 써야 해요</div>
+  </section>
+  <section id="teams"></section>
+  <footer>
+    <div class="opts"><span>팀 수</span><div id="team-count" class="seg"></div></div>
+    <div class="opts"><span>시간</span><div id="duration" class="seg"></div></div>
+    <div class="buttons">
+      <button id="bots">연습용 봇 추가</button>
+      <button id="clear-bots">봇 지우기</button>
+      <button id="reset">누적 점수 초기화</button>
+      <button id="start" class="go">게임 시작</button>
+    </div>
+  </footer>
+</main>
+
+<main id="game" hidden>
+  <header><div id="game-name"></div><div id="clock"></div></header>
+  <div id="stage"></div>
+  <div id="count" hidden></div>
+</main>
+
+<main id="result" hidden>
+  <div id="winner"></div>
+  <section id="ranks"></section>
+  <section id="sums"></section>
+  <div id="mvp"></div>
+  <div class="buttons"><button id="again" class="go">다시 하기</button><button id="to-lobby">대기실로</button></div>
+</main>
+
+<div id="notice" hidden></div>
+<div id="offline" hidden>서버와 연결이 끊겼어요. 다시 연결하는 중…</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/common.js"></script>
+<script src="/host.js"></script>
+</body>
+</html>
